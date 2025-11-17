@@ -14,7 +14,7 @@ install_pkg() {
     elif [ -f /etc/redhat-release ]; then
         sudo yum install -y "$@" || sudo dnf install -y "$@"
     else
-        red "未知系统，不支持自动安装依赖。请阅读install-manual.txt"
+        red "未知系统，不支持自动安装依赖。请阅读README.md中手动安装部分"
         exit 1
     fi
 }
