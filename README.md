@@ -19,8 +19,23 @@
 ---
 
 ## 🚀 快速部署
+### 手动安装
+```shell
+apt update
+apt install -y git
+git clone https://github.com/expert985/telegram-nickname-clock.git
+cd telegram-nickname-clock
 
-### 1. 一键安装依赖（自动创建虚拟环境）
+apt install -y python3-full python3-venv python3-pip python3-dev build-essential
+
+python3 -m venv venv
+source venv/bin/activate
+
+pip install --upgrade pip
+pip install setuptools emoji telethon
+python3 tg_username_update.py
+```
+### 一键安装依赖（自动创建虚拟环境）
 
 ```bash
 chmod +x an.sh
