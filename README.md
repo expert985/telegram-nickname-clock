@@ -38,8 +38,8 @@ python3 tg_username_update.py
 ### 一键安装依赖（自动创建虚拟环境）
 
 ```bash
-chmod +x an.sh
-./an.sh
+chmod +x install.sh
+./install.sh
 ```
 
 ---
