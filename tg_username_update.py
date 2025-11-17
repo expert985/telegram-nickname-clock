@@ -16,8 +16,9 @@ if not os.path.exists(api_auth_file + '.session'):
     api_id = int(input('api_id: '))
     api_hash = input('api_hash: ')
 else:
-    api_id = 22928445
-    api_hash = '8265f5dfaf0d71acefba05854c931938'
+    # https://my.telegram.org/apps 获取
+    api_id = 0
+    api_hash = ''
 
 client1 = TelegramClient(api_auth_file, api_id, api_hash)
 
@@ -29,7 +30,7 @@ original_first_name = None
 original_last_name = None
 
 # 匹配末尾的时间格式：2025-07-18 20:40
-time_pattern = re.compile(r'\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}$')
+time_pattern = re.compile(r'\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}\S*$')
 
 async def change_name_auto():
     global original_first_name, original_last_name
@@ -55,7 +56,7 @@ async def change_name_auto():
                 current_first_name = me.first_name or ''
                 clean_name = re.sub(time_pattern, '', current_first_name).strip()
 
-                new_first_name = f"{clean_name} {year}-{month}-{day} {hour}:{minute}"
+                new_first_name = f"{clean_name} {year}-{month}-{day} {hour}:{minute}🕞"
                 await client1(UpdateProfileRequest(first_name=new_first_name, last_name=""))
                 logger.info(f'Updated -> {new_first_name}')
 
